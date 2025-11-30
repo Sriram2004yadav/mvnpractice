@@ -1,20 +1,26 @@
-pipeline{
+pipeline {
     agent any
-    tools{
-        maven 'Maven-3.6.3'
+
+    tools {
         jdk 'JDK17'
+        maven 'Maven3'
     }
-    stages{
-        stage('Checkout'){
-            steps{
+
+    stages {
+        stage('Checkout') {
+            steps {
                 checkout scm
             }
-        stage('Build'){
-            steps{
+        }
+
+        stage('Build & Test with Maven') {
+            steps {
                 bat 'mvn clean package'
             }
-        stage('Archive Artifacts'){
-            steps{
+        }
+
+        stage('Archive Artifact') {
+            steps {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
